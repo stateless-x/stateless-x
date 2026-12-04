@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # keepalive step below
 
 concurrency:
   group: profile-stats
@@ -40,3 +41,11 @@ jobs:
           git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git" stats
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # GitHub disables schedules in public repos after 60 days without
+      # activity. Re-enabling via the API is what keepalive tools use to reset
+      # that timer; it's undocumented, so check the Actions tab if the chart's
+      # "updated" date stops moving.
+      - name: Keep the schedule alive
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/profile-stats.yml/enable"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

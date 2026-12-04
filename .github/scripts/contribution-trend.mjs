@@ -22,25 +22,32 @@ const QUERY = `query($login: String!, $from: DateTime!, $to: DateTime!) {
   }
 }`;
 
-// The API allows at most one year per query, so fetch three 364-day chunks
-// (about 36 months) and merge them into one date -> count map.
+// The API allows at most one year per query, so fetch three chunks of 364
+// whole UTC days each (about 36 months). Chunks never overlap, and each one
+// keeps only the days inside its own range, so the merge order can't matter.
 async function fetchDays() {
   const days = new Map();
-  const now = Date.now();
+  const todayStart = new Date(new Date().toISOString().slice(0, 10)).getTime();
   for (let k = 0; k < 3; k++) {
-    const to = new Date(now - k * 364 * DAY);
-    const from = new Date(to.getTime() - 364 * DAY);
+    const lastDay = todayStart - k * 364 * DAY;
+    const firstDay = lastDay - 363 * DAY;
     const res = await fetch("https://api.github.com/graphql", {
       method: "POST",
       headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ query: QUERY, variables: { login, from: from.toISOString(), to: to.toISOString() } }),
+      body: JSON.stringify({
+        query: QUERY,
+        variables: { login, from: new Date(firstDay).toISOString(), to: new Date(lastDay + DAY - 1).toISOString() },
+      }),
     });
     const json = await res.json();
     if (!res.ok || json.errors) {
       throw new Error(`GraphQL request failed (${res.status}): ${JSON.stringify(json.errors ?? json)}`);
     }
+    const [first, last] = [iso(firstDay), iso(lastDay)];
     for (const week of json.data.user.contributionsCollection.contributionCalendar.weeks) {
-      for (const d of week.contributionDays) days.set(d.date, d.contributionCount);
+      for (const d of week.contributionDays) {
+        if (d.date >= first && d.date <= last) days.set(d.date, d.contributionCount);
+      }
     }
   }
   return days;
