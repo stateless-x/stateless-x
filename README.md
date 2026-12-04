@@ -2,9 +2,11 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,100:f59e0b&height=190&section=header&text=Askpurin&fontSize=60&fontColor=ffffff&fontAlignY=38&desc=Like%20aspirin%2C%20except%20I'll%20probably%20give%20you%20more%20headaches.&descSize=16&descAlignY=60" width="100%" alt="Askpurin" />
 
-<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=18&duration=2600&pause=900&color=F59E0B&center=true&vCenter=true&width=640&lines=I+build+software+for+Thai+businesses+(and+their+pets).;Pet+health+%C2%B7+SME+ERP+%C2%B7+fortune-telling+%C2%B7+email+APIs;7%2C500%2B+contributions+this+year.+Still+going." alt="Typing intro" />
+**Building something? I take freelance and contract work → [pooh.fyi](https://pooh.fyi)**
 
-[![Website](https://img.shields.io/badge/pooh.fyi-hire_me-f59e0b?style=for-the-badge)](https://pooh.fyi) [![Email](https://img.shields.io/badge/askpurin@pm.me-say_hi-1f2937?style=for-the-badge&logo=protonmail&logoColor=white)](mailto:askpurin@pm.me)
+<img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&size=18&duration=2600&pause=900&color=F59E0B&center=true&vCenter=true&width=640&lines=I+build+software+for+Thai+businesses+(and+their+pets).;Pet+health+%C2%B7+SME+ERP+%C2%B7+fortune-telling+%C2%B7+email+APIs;Shipping+on+GitHub+since+2016.+Still+going." alt="Typing intro" />
+
+[![Email](https://img.shields.io/badge/askpurin@pm.me-say_hi-1f2937?style=for-the-badge&logo=protonmail&logoColor=white)](mailto:askpurin@pm.me)
 
 </div>
 
@@ -59,6 +61,8 @@ An email API that speaks Resend's language. Swap the base URL, keep your code.
 ## 📊 By the numbers
 
 <div align="center">
+
+<img src="https://raw.githubusercontent.com/stateless-x/stateless-x/stats/trend.svg" width="100%" alt="GitHub contributions over the last 12 months, by month" />
 
 <img height="165" src="https://streak-stats.demolab.com?user=stateless-x&theme=github-dark-blue&hide_border=true&background=0d1117&ring=f59e0b&fire=f59e0b&currStreakLabel=f59e0b&sideNums=e6edf3&sideLabels=e6edf3&dates=8b949e" alt="Contribution streak" />
 
